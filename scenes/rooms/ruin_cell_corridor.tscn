@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bp1stanu8klyi" path="res://scenes/spider.tscn" id="10_tahsk"]
 [ext_resource type="PackedScene" uid="uid://bnwgd1xtwxeib" path="res://scenes/walker.tscn" id="12_aq14f"]
 [ext_resource type="PackedScene" uid="uid://bi5du6ka115lc" path="res://scenes/flyer.tscn" id="14_sr7vb"]
+[ext_resource type="PackedScene" uid="uid://dusnb5kjug6j7" path="res://scenes/item_pickup.tscn" id="20_kit01"]
 
 [node name="RuinCellCorridor" type="Node2D" unique_id=1323946186]
 script = ExtResource("1_vn8j4")
@@ -87,6 +88,10 @@ position = Vector2(1200, 624)
 
 [node name="Coin7" parent="Items" unique_id=573246946 instance=ExtResource("10_3a4v1")]
 position = Vector2(1232, 624)
+
+[node name="FirstAid3" parent="Items" unique_id=221358596 instance=ExtResource("20_kit01")]
+position = Vector2(976, 432)
+item_id = "first_aid_kit"
 
 [node name="Enemies" type="Node2D" parent="." unique_id=387038981]
 

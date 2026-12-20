@@ -99,6 +99,10 @@ item_id = "chips_bag"
 position = Vector2(784, 528)
 item_id = "lighter"
 
+[node name="FirstAid2" parent="Items" unique_id=645258316 instance=ExtResource("10_t04f6")]
+position = Vector2(752, 432)
+item_id = "first_aid_kit"
+
 [node name="Enemies" type="Node2D" parent="." unique_id=886586449]
 
 [node name="KitchenWalker1" parent="Enemies" unique_id=268503201 instance=ExtResource("12_m4l3b")]

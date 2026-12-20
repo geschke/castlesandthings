@@ -34,3 +34,4 @@ item Lantern at=34,10 id=lantern
 enemy EquipWalker1 walker at=18,19 direction=1
 enemy EquipFlyer1 flyer at=20,13 travel=4,0 speed=50 tier=advanced
 enemy EquipWalker2 walker at=26,16 direction=-1 tier=expert
+item FirstAid2 at=32,13 id=first_aid_kit

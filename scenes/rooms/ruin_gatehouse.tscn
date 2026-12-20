@@ -96,6 +96,10 @@ position = Vector2(496, 368)
 position = Vector2(560, 368)
 item_id = "stone_pig"
 
+[node name="FirstAid2" parent="Items" unique_id=384686300 instance=ExtResource("12_6wiys")]
+position = Vector2(912, 272)
+item_id = "first_aid_kit"
+
 [node name="Enemies" type="Node2D" parent="." unique_id=1581034955]
 
 [node name="GateWalker1" parent="Enemies" unique_id=1810901355 instance=ExtResource("14_xg3v1")]

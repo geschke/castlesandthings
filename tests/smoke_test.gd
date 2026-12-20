@@ -2126,6 +2126,57 @@ func walk_blocked(room: Node) -> Array:
 	return bad
 
 
+## First aid kits: at least MIN_KITS per building, never two in the same room or in rooms joined by
+## a door, each in reach on foot from every entrance of its room, at least one without a secret wall.
+const MIN_KITS := 3
+
+func check_first_aid_kits(rooms: Dictionary) -> void:
+	print("== First aid kits: enough in every building, all in reach")
+	for building in game_state.BUILDINGS:
+		if building == "test":
+			continue
+		var reach := reachable(rooms, building)
+		var places := []
+		var open := 0
+		var bad := []
+		for id in rooms:
+			if rooms[id].building != building:
+				continue
+			for item in nodes_with_script(rooms[id], "item_pickup.gd"):
+				if item.item_id != "first_aid_kit":
+					continue
+				if places.has(id):
+					bad.append("%s has two" % id)
+				places.append(id)
+				var at := Vector2i(room_pos(item, rooms[id]) / 32.0)
+				var g := walk_grid(rooms[id])
+				if not reach.has(id) or not walk_from_all_spawns(rooms[id], g, at):
+					bad.append("%s/%s is out of reach" % [id, item.name])
+				for w in nodes_with_script(rooms[id], "secret_wall.gd"):
+					var rect := Rect2(room_pos(w, rooms[id]), w.size)
+					for i in g.size():
+						if rect.has_point(Vector2(i % WALK_COLS * 32 + 16, int(i / float(WALK_COLS)) * 32 + 16)):
+							g[i] = WALK_SOLID
+				if walk_from_all_spawns(rooms[id], g, at):
+					open += 1
+		for id in places:
+			for e in room_exits(rooms[id]):
+				if e["target"] != id and places.has(e["target"]):
+					bad.append("%s and %s are neighbours" % [id, e["target"]])
+		check(places.size() >= MIN_KITS, "%s: at least %d first aid kits %s" % [building, MIN_KITS, places])
+		check(bad.is_empty(), "%s: kits in reach and spread out %s" % [building, bad])
+		check(open >= 1, "%s: %d of them without a secret wall" % [building, open])
+
+
+## True if a cell can be reached on foot from every spawn of the room.
+func walk_from_all_spawns(room: Node, g: PackedByteArray, cell: Vector2i) -> bool:
+	for sp in room.get_node("Spawns").get_children():
+		var at := room_pos(sp, room)
+		if not walk_reach(g, Vector2i(int(at.x / 32.0), int((at.y - 1.0) / 32.0))).has(cell):
+			return false
+	return true
+
+
 ## Exits of a room: [{"target", "spawn", "key", "item", "lever"}] from doors, stairs and ladders.
 ## "lever": an exit on the hinge side of a drawbridge (opposite its tip) needs the bridge down,
 ## so the lever ("<room_id>/<name>") of the bridge. A door that opens only from the inside
@@ -2785,6 +2836,7 @@ func test_palace() -> void:
 			for pair in walk_blocked(rooms[id]):
 				blocked.append("%s: %s" % [id, pair])
 	check(blocked.is_empty(), "no room blocks the way between its entrances %s" % [blocked])
+	check_first_aid_kits(rooms)
 	# The check itself: the schoolyard with the old seesaw ledge, a block down to the floor in the middle.
 	var probe: Node = rooms["school_playground"].duplicate()
 	var probe_tiles := probe.get_node("Tiles") as TileMapLayer
@@ -3062,16 +3114,6 @@ func test_food(player: CharacterBody2D) -> void:
 	spawn_pickup("Kit2", "first_aid_kit", 900)
 	await place(player, Vector2(900, 640))
 	check(gs.has_item("first_aid_kit"), "with infinite lives the kit is a normal item")
-	var kits := 0
-	var dir := "res://scenes/rooms/"
-	for file in ResourceLoader.list_directory(dir):
-		var state: SceneState = (load(dir + file) as PackedScene).get_state() if file.ends_with(".tscn") else null
-		if state:
-			for i in state.get_node_count():
-				for k in state.get_node_property_count(i):
-					if state.get_node_property_name(i, k) == "item_id" and state.get_node_property_value(i, k) == "first_aid_kit":
-						kits += 1
-	check(kits >= 1 and kits <= 3, "a few first aid kits in the rooms (%d)" % kits)
 	gs.reset("beginner")
 
 

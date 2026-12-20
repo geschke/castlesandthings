@@ -89,6 +89,10 @@ item_id = "energy_drink_can"
 position = Vector2(944, 432)
 item_id = "crest_c"
 
+[node name="FirstAid3" parent="Items" unique_id=1958608087 instance=ExtResource("13_2cdu6")]
+position = Vector2(816, 432)
+item_id = "first_aid_kit"
+
 [node name="Enemies" type="Node2D" parent="." unique_id=90689893]
 
 [node name="TowerSpider" parent="Enemies" unique_id=816136099 instance=ExtResource("15_kb2v7")]

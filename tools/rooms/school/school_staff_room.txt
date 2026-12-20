@@ -38,3 +38,4 @@ item CoffeeCup at=21,10 id=coffee_cup
 enemy StaffWalker1 walker at=20,19 direction=-1
 enemy StaffFlyer1 flyer at=17,8 travel=5,0 speed=55 tier=advanced
 enemy StaffSpider1 spider at=27,1 drop=380 tier=expert
+item FirstAid at=18,13 id=first_aid_kit

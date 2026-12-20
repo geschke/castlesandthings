@@ -72,6 +72,10 @@ item_id = "left_gauntlet"
 position = Vector2(1104, 528)
 item_id = "cola_bottle"
 
+[node name="FirstAid3" parent="Items" unique_id=301090992 instance=ExtResource("7_a733s")]
+position = Vector2(720, 464)
+item_id = "first_aid_kit"
+
 [node name="Enemies" type="Node2D" parent="." unique_id=1449031993]
 
 [node name="WorkshopWalker1" parent="Enemies" unique_id=740567928 instance=ExtResource("9_shw37")]
